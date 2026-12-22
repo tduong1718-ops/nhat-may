@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "SiteStat": {
+      "title": "SiteStat",
+      "description": "Public visit counter for the Rêve Interdit salon.",
+      "type": "object",
+      "properties": {
+        "visits": {
+          "type": "integer",
+          "description": "Total number of recorded site visits."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest recorded visit."
+        }
+      },
+      "required": ["visits", "updatedAt"]
+    },
+    "MuseView": {
+      "title": "MuseView",
+      "description": "Persistent dossier view counter for a character profile.",
+      "type": "object",
+      "properties": {
+        "museId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier matching the character profile ID."
+        },
+        "count": {
+          "type": "integer",
+          "description": "Total number of times the dossier has been opened."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest view."
+        }
+      },
+      "required": ["museId", "count", "updatedAt"]
+    },
+    "SecretLetter": {
+      "title": "SecretLetter",
+      "description": "Sealed reader letter submitted to the Secret Letters salon.",
+      "type": "object",
+      "properties": {
+        "number": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "description": "Formatted Roman numeral letter label."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Headline of the letter."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Tâm Sự", "Feedback", "Idea"],
+          "description": "Topic category for the letter."
+        },
+        "date": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48,
+          "description": "Display date string in Vietnamese format."
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Display author name or Ẩn danh."
+        },
+        "isAnonymous": {
+          "type": "boolean",
+          "description": "Whether the sender chose anonymity."
+        },
+        "monogram": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "description": "Single character wax seal monogram."
+        },
+        "preview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Short excerpt shown on the letter card."
+        },
+        "content": {
+          "type": "array",
+          "description": "Paragraph list of the letter body (1 to 40 paragraphs)."
+        },
+        "postscript": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Optional closing postscript note."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the letter was sealed."
+        }
+      },
+      "required": [
+        "number",
+        "title",
+        "category",
+        "date",
+        "author",
+        "isAnonymous",
+        "monogram",
+        "preview",
+        "content",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/siteStats/{statId}": {
+      "schema": { "$ref": "#/entities/SiteStat" },
+      "description": "Stores the global site visit counter at document ID 'global'."
+    },
+    "/museViews/{museId}": {
+      "schema": { "$ref": "#/entities/MuseView" },
+      "description": "Stores persistent view counts per character dossier."
+    },
+    "/letters/{letterId}": {
+      "schema": { "$ref": "#/entities/SecretLetter" },
+      "description": "Stores sealed letters submitted by visitors in Secret Letters."
+    }
+  }
+}

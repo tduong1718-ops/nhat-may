@@ -1,0 +1,8 @@
+{
+  "name": "Remix RÊVE INTERDIT — Vấn Mộng Xuân Tình",
+  "description": "Một salon văn học và tạp chí tình ái cổ điển mang phong cách Dark Coquette, Victorian Romance và Crimson Noir.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

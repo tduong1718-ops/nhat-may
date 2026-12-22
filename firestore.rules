@@ -1,0 +1,130 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && request.auth.token.email == 'tduong1718@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    // 3. Entity Validation Blueprints (verbatim constraints from firebase-blueprint.json)
+    function isValidSiteStat(data) {
+      return data.keys().hasAll(['visits', 'updatedAt'])
+        && data.keys().hasOnly(['visits', 'updatedAt'])
+        && data.visits is int
+        && data.visits >= 1
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMuseView(data, museId) {
+      return data.keys().hasAll(['museId', 'count', 'updatedAt'])
+        && data.keys().hasOnly(['museId', 'count', 'updatedAt'])
+        && data.museId is string
+        && data.museId.size() >= 1
+        && data.museId.size() <= 128
+        && data.museId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.museId == museId
+        && data.count is int
+        && data.count >= 1
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLetter(data) {
+      return data.keys().hasAll([
+          'number', 'title', 'category', 'date', 'author',
+          'isAnonymous', 'monogram', 'preview', 'content', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'number', 'title', 'category', 'date', 'author',
+          'isAnonymous', 'monogram', 'preview', 'content', 'postscript', 'createdAt'
+        ])
+        && data.number is string && data.number.size() >= 1 && data.number.size() <= 32
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.category in ['Tâm Sự', 'Feedback', 'Idea']
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 48
+        && data.author is string && data.author.size() >= 1 && data.author.size() <= 64
+        && data.isAnonymous is bool
+        && data.monogram is string && data.monogram.size() >= 1 && data.monogram.size() <= 4
+        && data.preview is string && data.preview.size() >= 1 && data.preview.size() <= 200
+        && data.content is list
+        && data.content.size() >= 1
+        && data.content.size() <= 40
+        && data.content[0] is string
+        && data.content[0].size() >= 1
+        && data.content[0].size() <= 3000
+        && (
+          !('postscript' in data) ||
+          (data.postscript is string && data.postscript.size() >= 1 && data.postscript.size() <= 300)
+        )
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Site Visit Counter (only 'global' document)
+    match /siteStats/{statId} {
+      allow get: if isValidId(statId) && statId == 'global';
+      allow create: if isValidId(statId)
+        && statId == 'global'
+        && isValidSiteStat(incoming())
+        && incoming().visits == 1
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(statId)
+        && statId == 'global'
+        && isValidSiteStat(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly(['visits', 'updatedAt'])
+        && incoming().visits == existing().visits + 1
+        && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // 5. Character Dossier View Counters
+    match /museViews/{museId} {
+      allow get: if isValidId(museId);
+      allow list: if resource.data.count >= 1;
+      allow create: if isValidId(museId)
+        && isValidMuseView(incoming(), museId)
+        && incoming().count == 1
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(museId)
+        && isValidMuseView(incoming(), museId)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['count', 'updatedAt'])
+        && incoming().count == existing().count + 1
+        && incoming().updatedAt == request.time;
+      allow delete: if isValidId(museId) && isAdmin();
+    }
+
+    // 6. Secret Letters Inbox (public sealed submission, admin-only delete)
+    match /letters/{letterId} {
+      allow get: if isValidId(letterId);
+      allow list: if resource.data.category in ['Tâm Sự', 'Feedback', 'Idea'];
+      allow create: if isValidId(letterId)
+        && isValidLetter(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(letterId) && isAdmin();
+    }
+  }
+}

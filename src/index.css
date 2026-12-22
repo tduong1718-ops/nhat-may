@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --color-powder-pink: #F2E2E8;
+  --color-dusty-pink: #E6CDD7;
+  --color-misty-grey: #D8BFC9;
+  --color-ash-mauve: #B88FA0;
+  --color-muted-plum: #7D4F63;
+  --color-gloomy-black: #3F2732;
+  --color-antique-paper: #FDF8FA;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-editorial: "Playfair Display", Georgia, serif;
+  --font-diary: "Lora", Georgia, serif;
+  --font-script: "Dancing Script", cursive;
+}
+
+@layer base {
+  html {
+    background-color: #F2E2E8;
+    color: #3F2732;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #F2E2E8;
+    color: #3F2732;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a {
+    touch-action: manipulation;
+  }
+
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #EAD4DD;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C196A8;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8B576D;
+  }
+}
+
+/* Cozy Rosy Bullet-Journal Wallpaper: soft dot-grid + asymmetric watercolor blush blooms */
+.dollhouse-wallpaper {
+  background-color: #F4E6EC;
+  background-image:
+    radial-gradient(rgba(155, 96, 121, 0.17) 1.05px, transparent 1.05px),
+    radial-gradient(ellipse 46% 36% at 10% 14%, rgba(255, 224, 232, 0.72) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 40% at 92% 38%, rgba(235, 198, 214, 0.58) 0%, transparent 74%),
+    radial-gradient(ellipse 52% 38% at 18% 82%, rgba(250, 232, 224, 0.65) 0%, transparent 72%),
+    radial-gradient(ellipse 60% 42% at 50% 0%, rgba(255, 248, 251, 0.88) 0%, transparent 70%),
+    linear-gradient(180deg, rgba(248, 235, 240, 0.5) 0%, rgba(236, 214, 224, 0.62) 100%);
+  background-size:
+    26px 26px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+}
+
+/* Soft vintage rose film grading (brighter & clearer) */
+.gloomy-photo {
+  filter: saturate(0.72) contrast(0.98) brightness(1.04) sepia(0.04);
+}
+
+/* Antique blush diary paper sheet */
+.journal-sheet {
+  background-color: #FDF8FA;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.92) inset,
+    0 12px 30px rgba(96, 52, 72, 0.09),
+    0 2px 6px rgba(138, 86, 108, 0.07);
+}
+
+/* Blush-pink & pearl Washi Tape (opaque enough so frame borders don't cut through) */
+.washi-tape {
+  background: linear-gradient(
+    90deg,
+    rgba(241, 214, 226, 0.96) 0%,
+    rgba(255, 247, 250, 0.99) 50%,
+    rgba(237, 208, 221, 0.96) 100%
+  );
+  box-shadow:
+    0 2px 5px rgba(96, 52, 72, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  border-top: 1px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(184, 143, 160, 0.5);
+  border-left: 1px dashed rgba(196, 152, 171, 0.45);
+  border-right: 1px dashed rgba(196, 152, 171, 0.45);
+}
+
+/* Soft cream-kraft stationery tape variant for organic bullet-journal variety */
+.washi-tape-kraft {
+  background: linear-gradient(
+    90deg,
+    rgba(239, 223, 214, 0.96) 0%,
+    rgba(252, 244, 239, 0.99) 52%,
+    rgba(235, 216, 207, 0.96) 100%
+  );
+  box-shadow:
+    0 2px 5px rgba(96, 52, 72, 0.13),
+    0 1px 0 rgba(255, 255, 255, 0.82) inset;
+  border-top: 1px solid rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(190, 158, 146, 0.48);
+  border-left: 1px dashed rgba(188, 154, 142, 0.48);
+  border-right: 1px dashed rgba(188, 154, 142, 0.48);
+}
+
+/* Subtle misty 35mm old-paper grain (GPU-light) */
+.editorial-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  transform: translateZ(0);
+}
+
+@keyframes gentleTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.bling-twinkle {
+  animation: gentleTwinkle 4.2s ease-in-out infinite;
+}
+
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.35rem;
+  line-height: 0.84;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: #725966;
+  font-weight: 500;
+}
+
+.ribbon-tag-btn {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    calc(100% - 9px) 50%,
+    100% 100%,
+    0% 100%,
+    9px 50%
+  );
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1.5deg);
+    opacity: 0.94;
+  }
+  25% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.95, 1.07) rotate(-1deg);
+    opacity: 0.9;
+  }
+  75% {
+    transform: scale(1.04, 0.98) rotate(2deg);
+    opacity: 0.98;
+  }
+}
+
+.candle-flicker {
+  transform-origin: center bottom;
+  animation: candleFlicker 1.25s ease-in-out infinite;
+}
+
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(4px, -5px, 0) rotate(1.4deg);
+  }
+}
+
+.animate-float-soft {
+  animation: floatSoft 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-drift-slow {
+  animation: driftSlow 9.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bling-twinkle,
+  .candle-flicker,
+  .animate-float-soft,
+  .animate-drift-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
