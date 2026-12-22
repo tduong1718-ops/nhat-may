@@ -10,21 +10,17 @@ import {
   Lightbulb,
   MessageSquareHeart,
   Plus,
-  Trash2,
   X,
 } from 'lucide-react';
 import type { SalonPage } from '../App';
-import { onAuthStateChanged, signInWithPopup, signOut } from 'firebase/auth';
 import {
   CATEGORY_VIETNAMESE_SUB,
   CONFESSION_CATEGORIES,
   ConfessionCategory,
   ConfessionLetter,
 } from '../data/salonData';
-import { ADMIN_EMAIL, auth, googleProvider } from '../lib/firebase';
 import {
   createLetterInFirestore,
-  deleteLetterInFirestore,
   LETTER_CONSTRAINTS,
   subscribeLetters,
 } from '../lib/salonStore';
@@ -118,11 +114,9 @@ export function ConfessionsSalon({
   const [letters, setLetters] = useState<ConfessionLetter[]>([]);
   const [isLoadingLetters, setIsLoadingLetters] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isAdminUser, setIsAdminUser] = useState(false);
 
   const [activeCategory, setActiveCategory] = useState<'All' | ConfessionCategory>('All');
   const [readingLetterId, setReadingLetterId] = useState<string | null>(null);
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
 
   const initialDraft = useMemo(() => {
@@ -153,13 +147,6 @@ export function ConfessionsSalon({
   const [showPostscript, setShowPostscript] = useState(initialDraft.showPostscript ?? false);
   const [postscript, setPostscript] = useState(initialDraft.postscript ?? '');
   const [formError, setFormError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
-      setIsAdminUser(Boolean(user && user.email === ADMIN_EMAIL && user.emailVerified));
-    });
-    return unsubscribeAuth;
-  }, []);
 
   useEffect(() => {
     const unsubscribe = subscribeLetters(
@@ -253,29 +240,6 @@ export function ConfessionsSalon({
     }
   };
 
-  const handleDeleteLetter = async (id: string) => {
-    try {
-      let current = auth.currentUser;
-      if (!current || current.email !== ADMIN_EMAIL || !current.emailVerified) {
-        const result = await signInWithPopup(auth, googleProvider);
-        current = result.user;
-      }
-      if (!current || current.email !== ADMIN_EMAIL || !current.emailVerified) {
-        await signOut(auth);
-        setStatusNotice('Chỉ quản trị viên mới có quyền xóa thư khỏi hộp thư.');
-        setConfirmDeleteId(null);
-        return;
-      }
-      await deleteLetterInFirestore(id);
-      setConfirmDeleteId(null);
-      setReadingLetterId(null);
-      setStatusNotice('Đã xóa bức thư khỏi hộp thư Secret Letters.');
-    } catch {
-      setConfirmDeleteId(null);
-      setStatusNotice('Không thể xóa thư. Vui lòng đăng nhập bằng tài khoản quản trị và thử lại.');
-    }
-  };
-
   const submitLetter = async () => {
     if (isSubmitting) return;
 
@@ -346,7 +310,7 @@ export function ConfessionsSalon({
       setActiveCategory('All');
       clearDraft();
       onCloseCompose();
-      setStatusNotice(`Bức thư “${savedLetter.title}” đã được buộc ruy-băng và lưu vào Firebase.`);
+      setStatusNotice(`Đã gửi bức thư “${savedLetter.title}” vào hộp thư.`);
       setReadingLetterId(savedLetter.id);
     } catch {
       setFormError('Không thể gửi thư lên hệ thống lúc này. Vui lòng thử lại sau nhé.');
@@ -474,101 +438,92 @@ export function ConfessionsSalon({
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 items-stretch">
             {filteredLetters.map((letter, idx) => (
               <motion.article
                 key={letter.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.16) }}
-                onClick={() => {
-                  setConfirmDeleteId(null);
-                  setReadingLetterId(letter.id);
+                role="button"
+                tabIndex={0}
+                onClick={() => setReadingLetterId(letter.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setReadingLetterId(letter.id);
+                  }
                 }}
-                className={`group relative flex flex-col justify-between rounded-sm border border-[#CFA6B7] bg-[#FFF9FB] shadow-[0_12px_28px_rgba(110,60,82,0.08)] p-6 sm:p-7 transition-all duration-200 hover:border-[#9B5B77] cursor-pointer overflow-visible ${
-                  idx === 0 && activeCategory === 'All' ? 'lg:col-span-2' : ''
-                }`}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -2 }}
+                transition={{ duration: 0.3, delay: Math.min(idx * 0.03, 0.14) }}
+                className="group relative flex h-full flex-col justify-between rounded-sm border border-[#CFA6B7] bg-[#FFF9FB] shadow-[0_8px_20px_rgba(110,60,82,0.07)] p-4 sm:p-4.5 transition-colors duration-200 hover:border-[#9B5B77] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B5B77]"
               >
+                {/* Delicate antique inner frame */}
+                <div
+                  className="pointer-events-none absolute inset-1.5 border border-[#EAD0DC]/80 z-0"
+                  aria-hidden="true"
+                />
+
+                {/* Subtle stationery accents */}
                 {idx % 3 === 0 ? (
                   <WashiTape
                     tone="kraft"
-                    className="absolute -top-2 left-8 z-30 w-15 h-3.5 -rotate-[4deg]"
+                    className="absolute -top-2 left-5 z-20 w-11 h-2.5 -rotate-[4deg]"
                   />
                 ) : idx % 3 === 1 ? (
-                  <BrassPaperclip className="absolute -top-4 right-7 z-30 w-4.5 h-9 text-[#B48A92] rotate-[9deg]" />
-                ) : null}
-
-                <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                  <PinkLinenSwatch
-                    className={`absolute w-48 h-48 opacity-32 ${
-                      idx % 2 === 0 ? '-top-8 -right-8' : '-bottom-8 -left-8'
-                    }`}
-                  />
-                  {idx === 0 && activeCategory === 'All' && (
-                    <>
-                      <PinkFloralLaceEdge className="hidden sm:block absolute top-0 bottom-0 right-1 w-4 opacity-28" />
-                      <CalligraphyOverlay className="hidden sm:block absolute -bottom-10 right-14 w-56 h-52 opacity-[0.28]" />
-                    </>
-                  )}
-                </div>
-
-                {idx === 0 && activeCategory === 'All' && (
-                  <PressedFlowerSprig
-                    variant="rose"
-                    className="hidden sm:block absolute -top-5 right-10 w-11 h-16 z-20 rotate-12 opacity-85"
+                  <BrassPaperclip className="absolute -top-3.5 right-5 z-20 w-3.5 h-7 text-[#B48A92] rotate-[8deg]" />
+                ) : (
+                  <WashiTape
+                    tone="blush"
+                    className="absolute -top-1.5 right-6 z-20 w-10 h-2.5 rotate-[3deg]"
                   />
                 )}
 
-                <div className="relative z-10 sm:pr-6">
-                  <div className="flex items-start gap-4 mb-4">
-                    <WaxSeal monogram={letter.monogram} size="sm" />
-                    <div className="min-w-0 flex-1 pt-0.5">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] uppercase tracking-[0.2em] text-[#8B526B]">
-                        <span className="font-semibold text-[#452836]">{letter.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{letter.number}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{letter.date}</span>
+                <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-sm z-0" aria-hidden="true">
+                  <PinkLinenSwatch
+                    className={`absolute w-24 h-24 opacity-25 ${
+                      idx % 2 === 0 ? '-top-5 -right-5' : '-bottom-5 -left-5'
+                    }`}
+                  />
+                </div>
+
+                <div className="relative z-10 min-w-0">
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <div className="shrink-0 scale-90 origin-left">
+                      <WaxSeal monogram={letter.monogram} size="sm" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-[#8B526B]">
+                        <span className="inline-flex items-center gap-1 rounded-xs bg-[#F8E4EC] px-1.5 py-0.5 font-semibold text-[#543142]">
+                          <TopicIcon topic={letter.category} className="w-2.5 h-2.5 text-[#8B526B]" />
+                          <span>{letter.category}</span>
+                        </span>
+                        <span className="tabular-nums text-[#9A6F82] truncate">{letter.date}</span>
                       </div>
-                      <p className="mt-1 text-xs text-[#6E4558]">
-                        Người gửi:{' '}
-                        <span className="font-serif italic text-sm font-medium text-[#452836]">
+                      <p className="mt-1 text-[11.5px] text-[#7A4D61] truncate">
+                        Từ:{' '}
+                        <span className="font-serif italic text-[13px] font-medium text-[#452836]">
                           {letter.isAnonymous ? 'Ẩn danh' : letter.author}
                         </span>
                       </p>
                     </div>
                   </div>
 
-                  <h2
-                    className={`font-serif italic font-normal text-[#452836] group-hover:text-[#8B4D68] transition-colors leading-snug ${
-                      idx === 0 && activeCategory === 'All'
-                        ? 'text-2xl sm:text-3xl max-w-3xl'
-                        : 'text-2xl'
-                    }`}
-                  >
+                  <h2 className="font-serif italic text-[1.18rem] sm:text-[1.24rem] font-normal text-[#452836] group-hover:text-[#8B4D68] transition-colors leading-snug line-clamp-2">
                     {letter.title}
                   </h2>
 
-                  <p className="mt-2.5 text-[15px] leading-[1.82] text-[#4E2F3D] max-w-3xl">
+                  <p className="mt-1.5 text-[13px] leading-[1.65] text-[#563544] line-clamp-2">
                     {letter.preview}
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-6 pt-4 border-t border-dashed border-[#DFBCCE] flex items-center justify-between sm:pr-6">
-                  <span className="font-serif italic text-xs text-[#8B526B]">
-                    {CATEGORY_VIETNAMESE_SUB[letter.category] ?? letter.category} · Buộc ruy-băng &amp; dấu sáp
+                <div className="relative z-10 mt-3.5 pt-2.5 border-t border-dashed border-[#DFBCCE] flex items-center justify-between gap-2">
+                  <span className="font-serif italic text-[11px] text-[#9A6F82] truncate">
+                    {CATEGORY_VIETNAMESE_SUB[letter.category] ?? letter.category}
                   </span>
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setConfirmDeleteId(null);
-                      setReadingLetterId(letter.id);
-                    }}
-                    className="text-[11px] uppercase tracking-[0.24em] text-[#543142] font-semibold border-b border-transparent group-hover:border-[#8B4D68] group-hover:text-[#8B4D68] pb-0.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    Mở thư →
-                  </button>
+                  <span className="text-[10px] uppercase tracking-[0.18em] text-[#6E4558] font-semibold group-hover:text-[#8B4D68] transition-colors whitespace-nowrap shrink-0">
+                    Mở →
+                  </span>
                 </div>
               </motion.article>
             ))}
@@ -611,10 +566,7 @@ export function ConfessionsSalon({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            onClick={() => {
-              setConfirmDeleteId(null);
-              setReadingLetterId(null);
-            }}
+            onClick={() => setReadingLetterId(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#542E3E]/62 md:backdrop-blur-xs p-2.5 sm:p-6 overflow-y-auto"
           >
             <motion.article
@@ -626,22 +578,19 @@ export function ConfessionsSalon({
               exit={{ opacity: 0, y: 8 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative my-auto w-full max-w-2xl rounded-sm border border-[#CFA6B7] bg-[#FFF9FB] shadow-[0_24px_65px_rgba(88,44,64,0.34)] max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto overflow-x-hidden"
+              className="relative my-auto w-full max-w-xl rounded-sm border border-[#CFA6B7] bg-[#FFF9FB] shadow-[0_24px_65px_rgba(88,44,64,0.34)] max-h-[90dvh] overflow-y-auto overflow-x-hidden"
             >
               <RuffleLaceTrim color="#F2E2E8" strokeColor="#D8B4C3" />
 
-              <PinkFloralLaceEdge className="hidden sm:block absolute top-6 bottom-6 left-1 w-4 opacity-28" />
-              <BotanicalCollageOverlay className="pointer-events-none absolute -bottom-8 -right-8 w-48 h-44 opacity-[0.26]" />
-              <CalligraphyOverlay className="pointer-events-none absolute top-14 -right-6 w-48 h-44 opacity-[0.24]" />
+              <PinkFloralLaceEdge className="hidden sm:block absolute top-6 bottom-6 left-1 w-3.5 opacity-25" />
+              <BotanicalCollageOverlay className="pointer-events-none absolute -bottom-8 -right-8 w-44 h-40 opacity-[0.22]" />
+              <CalligraphyOverlay className="pointer-events-none absolute top-14 -right-6 w-44 h-40 opacity-[0.2]" />
 
               <button
                 type="button"
-                onClick={() => {
-                  setConfirmDeleteId(null);
-                  setReadingLetterId(null);
-                }}
+                onClick={() => setReadingLetterId(null)}
                 aria-label="Đóng bức thư"
-                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 inline-flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-[#CFA6B7] bg-[#FFFFFF] text-[#7A4D61] hover:border-[#8B4D68] hover:text-[#452836] transition-colors cursor-pointer"
+                className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#CFA6B7] bg-[#FFFFFF] text-[#7A4D61] hover:border-[#8B4D68] hover:text-[#452836] transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -653,14 +602,14 @@ export function ConfessionsSalon({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.18 }}
-                  className="relative z-10 px-5 pt-5 pb-8 sm:pl-12 sm:pr-10 sm:pt-7 sm:pb-12"
+                  className="relative z-10 px-5 pt-4 pb-6 sm:px-9 sm:pt-6 sm:pb-8"
                 >
-                  <div className="text-center pb-6 border-b border-dashed border-[#DFBCCE]">
-                    <div className="flex justify-center mb-2">
-                      <SatinBowBadge size="sm" />
+                  <div className="text-center pb-4 border-b border-dashed border-[#DFBCCE]">
+                    <div className="flex justify-center mb-1.5">
+                      <SatinBowBadge size="xs" className="w-8" />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-center gap-2.5 text-[11px] uppercase tracking-[0.24em] text-[#8B526B] mb-3">
+                    <div className="flex flex-wrap items-center justify-center gap-2 text-[10.5px] uppercase tracking-[0.2em] text-[#8B526B] mb-2">
                       <span className="font-semibold text-[#452836]">{activeLetter.category}</span>
                       <span aria-hidden="true">·</span>
                       <span>{activeLetter.number}</span>
@@ -670,13 +619,13 @@ export function ConfessionsSalon({
 
                     <h3
                       id="letter-reading-title"
-                      className="font-serif italic text-3xl sm:text-4xl font-normal text-[#452836] leading-snug"
+                      className="font-serif italic text-2xl sm:text-3xl font-normal text-[#452836] leading-snug"
                     >
                       {activeLetter.title}
                     </h3>
                   </div>
 
-                  <div className="py-7 space-y-6 text-[16px] leading-[1.9] text-[#3F2732]">
+                  <div className="py-5 space-y-4 text-[15px] leading-[1.82] text-[#3F2732]">
                     {activeLetter.content.map((paragraph, i) => (
                       <p key={i} className={i === 0 ? 'editorial-dropcap' : ''}>
                         {paragraph}
@@ -684,70 +633,37 @@ export function ConfessionsSalon({
                     ))}
 
                     {activeLetter.postscript && (
-                      <p className="pt-4 border-t border-dashed border-[#DFBCCE] font-serif italic text-lg text-[#6E4558]">
+                      <p className="pt-3.5 border-t border-dashed border-[#DFBCCE] font-serif italic text-base text-[#6E4558]">
                         {activeLetter.postscript}
                       </p>
                     )}
                   </div>
 
-                  <div className="pt-6 border-t border-[#E6C9D5] flex items-center justify-between gap-4">
+                  <div className="pt-4 border-t border-[#E6C9D5] flex items-center justify-between gap-4">
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.26em] text-[#8B526B]">
+                      <p className="text-[9.5px] uppercase tracking-[0.24em] text-[#8B526B]">
                         Ký Tên
                       </p>
-                      <p className="mt-1 font-serif italic text-2xl text-[#452836]">
+                      <p className="mt-0.5 font-serif italic text-xl text-[#452836]">
                         {activeLetter.isAnonymous ? 'Một Kẻ Ẩn Danh' : activeLetter.author}
                       </p>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <PressedFlowerSprig variant="rose" withTape={false} className="w-9 h-13 opacity-85" />
-                      <WaxSeal monogram={activeLetter.monogram} size="lg" />
+                    <div className="flex items-center gap-2.5">
+                      <PressedFlowerSprig variant="rose" withTape={false} className="w-7 h-10 opacity-85" />
+                      <WaxSeal monogram={activeLetter.monogram} size="sm" />
                     </div>
                   </div>
 
-                  {/* Delete control with inline confirmation (admin-protected) */}
-                  <div className="mt-6 flex items-center justify-end gap-2">
-                    {confirmDeleteId === activeLetter.id ? (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmDeleteId(null)}
-                          className="min-h-[36px] px-3 text-xs text-[#7A4D61] hover:text-[#452836] cursor-pointer"
-                        >
-                          Hủy
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => void handleDeleteLetter(activeLetter.id)}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm bg-[#A34269] px-3.5 text-xs font-medium text-[#FFFFFF] hover:bg-[#8A3356] transition-colors cursor-pointer"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                          <span>{isAdminUser ? 'Xác nhận xóa' : 'Đăng nhập & xóa'}</span>
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setConfirmDeleteId(activeLetter.id)}
-                        className="inline-flex min-h-[36px] items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-[#9A6F82] hover:text-[#A34269] transition-colors cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                        <span>Xóa thư</span>
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="mt-5 pt-5 border-t border-[#E6C9D5] flex items-center justify-between text-xs uppercase tracking-[0.2em]">
+                  <div className="mt-5 pt-4 border-t border-[#E6C9D5] flex items-center justify-between text-xs uppercase tracking-[0.18em]">
                     <button
                       type="button"
                       disabled={readingIndex <= 0}
                       onClick={() => {
                         if (readingIndex > 0) {
-                          setConfirmDeleteId(null);
                           setReadingLetterId(filteredLetters[readingIndex - 1].id);
                         }
                       }}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-[#6E4558] hover:text-[#452836] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1 font-medium text-[#6E4558] hover:text-[#452836] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                       <span>Thư trước</span>
@@ -757,11 +673,10 @@ export function ConfessionsSalon({
                       disabled={readingIndex >= filteredLetters.length - 1}
                       onClick={() => {
                         if (readingIndex < filteredLetters.length - 1) {
-                          setConfirmDeleteId(null);
                           setReadingLetterId(filteredLetters[readingIndex + 1].id);
                         }
                       }}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 font-medium text-[#6E4558] hover:text-[#452836] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
+                      className="inline-flex min-h-[38px] items-center gap-1 font-medium text-[#6E4558] hover:text-[#452836] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <span>Thư kế tiếp</span>
                       <ChevronRight className="w-4 h-4" />
