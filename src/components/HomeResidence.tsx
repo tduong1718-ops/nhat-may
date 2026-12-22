@@ -53,8 +53,8 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
   return (
     <section id="residence" className="relative pb-12 sm:pb-16">
       {/* 1. MELANCHOLIC EDITORIAL BANNER */}
-      <div className="relative mx-auto max-w-4xl px-3 sm:px-6 pt-1 sm:pt-2">
-        <div className="relative h-[26vh] min-h-[205px] sm:h-[38vh] sm:min-h-[305px] max-h-[400px] w-full overflow-hidden rounded-sm border border-[#CFA6B7]/85 bg-[#6B4154] shadow-[0_16px_40px_rgba(110,60,82,0.16)]">
+      <div className="relative mx-auto max-w-3xl lg:max-w-[780px] px-3.5 sm:px-6 pt-1 sm:pt-2">
+        <div className="relative h-[22vh] min-h-[172px] sm:h-[26vh] sm:min-h-[215px] max-h-[255px] w-full overflow-hidden rounded-sm border border-[#CFA6B7]/85 bg-[#6B4154] shadow-[0_16px_40px_rgba(110,60,82,0.16)]">
             {!bannerError ? (
               <img
                 src={SITE_ASSETS.banner}
@@ -83,19 +83,19 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
               aria-hidden="true"
             />
 
-            <BlingSparkle className="hidden sm:block absolute top-10 left-10 w-3.5 h-3.5 text-[#F7F2F4]/80" />
-            <BlingSparkle className="hidden sm:block absolute bottom-16 right-12 w-3.5 h-3.5 text-[#F7F2F4]/70" />
+            <BlingSparkle className="hidden sm:block absolute top-8 left-8 w-3.5 h-3.5 text-[#F7F2F4]/80" />
+            <BlingSparkle className="hidden sm:block absolute bottom-14 right-10 w-3.5 h-3.5 text-[#F7F2F4]/70" />
 
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 flex flex-col items-center justify-end pb-[4.25rem] sm:pb-26 lg:pb-28 px-4 sm:px-5 text-center"
+            className="absolute inset-0 flex flex-col items-center justify-end pb-[3.9rem] sm:pb-[5.4rem] lg:pb-[5.75rem] px-4 sm:px-5 text-center"
           >
-            <h1 className="font-serif text-[1.65rem] sm:text-4xl lg:text-[3.4rem] font-light tracking-[0.12em] sm:tracking-[0.15em] text-[#FFFFFF] leading-[1.06] drop-shadow-[0_4px_18px_rgba(20,12,20,0.75)]">
+            <h1 className="font-serif text-[1.6rem] sm:text-4xl lg:text-[3.1rem] font-light tracking-[0.12em] sm:tracking-[0.15em] text-[#FFFFFF] leading-[1.06] drop-shadow-[0_4px_18px_rgba(20,12,20,0.75)]">
               RÊVE INTERDIT
             </h1>
-            <p className="mt-1 sm:mt-1.5 font-serif italic text-[12px] sm:text-base tracking-[0.05em] sm:tracking-[0.06em] text-[#F2E7EC] drop-shadow-[0_2px_10px_rgba(20,12,20,0.75)]">
+            <p className="mt-1 font-serif italic text-[11.5px] sm:text-base tracking-[0.05em] sm:tracking-[0.06em] text-[#F2E7EC] drop-shadow-[0_2px_10px_rgba(20,12,20,0.75)]">
               formerly Vấn Mộng Xuân Tình
             </p>
           </motion.div>
@@ -111,7 +111,7 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
         initial={{ opacity: 0, scale: 0.94, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-20 mx-auto max-w-4xl flex flex-col items-center -mt-14 sm:-mt-22 lg:-mt-24 px-4 text-center"
+        className="relative z-20 mx-auto max-w-3xl lg:max-w-[780px] flex flex-col items-center -mt-12 sm:-mt-19 lg:-mt-20 px-4 text-center"
       >
         <CircularLaceAvatar
           src={SITE_ASSETS.avatar}
@@ -471,11 +471,16 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
                                 <img
                                   src={muse.image}
                                   alt={`Ảnh ${muse.name}`}
+                                  loading="lazy"
                                   decoding="async"
                                   onError={() =>
                                     setFailedThumbIds((prev) => ({ ...prev, [muse.id]: true }))
                                   }
-                                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                                  className={`h-full w-full transition-transform duration-300 group-hover:scale-105 ${
+                                    muse.imageFit === 'contain'
+                                      ? `object-contain ${muse.imageBackdropClass ?? 'bg-[#F5E8EE]'}`
+                                      : 'object-cover object-top'
+                                  }`}
                                 />
                               ) : (
                                 <div className="flex h-full w-full items-center justify-center bg-[#F4E1E9] text-[#8B526B]">

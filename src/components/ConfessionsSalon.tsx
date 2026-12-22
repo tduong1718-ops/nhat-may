@@ -615,7 +615,7 @@ export function ConfessionsSalon({
               setConfirmDeleteId(null);
               setReadingLetterId(null);
             }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#542E3E]/55 backdrop-blur-sm p-2.5 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#542E3E]/62 md:backdrop-blur-xs p-2.5 sm:p-6 overflow-y-auto"
           >
             <motion.article
               role="dialog"
@@ -783,7 +783,7 @@ export function ConfessionsSalon({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onCloseCompose}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#542E3E]/55 backdrop-blur-sm p-2.5 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#542E3E]/62 md:backdrop-blur-xs p-2.5 sm:p-6 overflow-y-auto"
           >
             <motion.form
               onSubmit={handleSubmitLetter}

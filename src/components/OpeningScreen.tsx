@@ -664,7 +664,7 @@ export function OpeningScreen({ onEnter }: OpeningScreenProps) {
 
           nextSmoke.push({ ...s, x, y, age });
         }
-        smokeWispsRef.current = nextSmoke.slice(-45);
+        smokeWispsRef.current = nextSmoke.slice(-28);
 
         const nextEmbers: EmberMote[] = [];
         for (const m of emberMotesRef.current) {
@@ -675,25 +675,29 @@ export function OpeningScreen({ onEnter }: OpeningScreenProps) {
           const y = m.y + m.vy * dt;
           const a = (1 - t) * 0.95;
 
-          fireCtx.save();
           if (m.hot) {
-            fireCtx.fillStyle = `rgba(255, ${Math.round(215 - t * 125)}, 95, ${a})`;
-            fireCtx.shadowColor = 'rgba(235, 108, 42, 0.9)';
-            fireCtx.shadowBlur = 7;
+            const radius = m.size * (1 - t * 0.45);
+            fireCtx.fillStyle = `rgba(235, 108, 42, ${a * 0.34})`;
             fireCtx.beginPath();
-            fireCtx.arc(x, y, m.size * (1 - t * 0.45), 0, Math.PI * 2);
+            fireCtx.arc(x, y, radius * 2.2, 0, Math.PI * 2);
+            fireCtx.fill();
+
+            fireCtx.fillStyle = `rgba(255, ${Math.round(215 - t * 125)}, 95, ${a})`;
+            fireCtx.beginPath();
+            fireCtx.arc(x, y, radius, 0, Math.PI * 2);
             fireCtx.fill();
           } else {
+            fireCtx.save();
             fireCtx.fillStyle = `rgba(38, 27, 30, ${a * 0.85})`;
             fireCtx.translate(x, y);
             fireCtx.rotate(life * 4);
             fireCtx.fillRect(-m.size, -m.size * 0.6, m.size * 2, m.size * 1.2);
+            fireCtx.restore();
           }
-          fireCtx.restore();
 
           nextEmbers.push({ ...m, x, y, life });
         }
-        emberMotesRef.current = nextEmbers.slice(-70);
+        emberMotesRef.current = nextEmbers.slice(-40);
       }
 
       rafId = window.requestAnimationFrame(tick);

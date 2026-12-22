@@ -10,6 +10,8 @@ export interface MuseProfile {
   tags: string[];
   slogan: string;
   image?: string;
+  imageFit?: 'cover' | 'contain';
+  imageBackdropClass?: string;
   backstory: string[];
   firstMessage: string[];
   promptUrl?: string;
@@ -17,6 +19,7 @@ export interface MuseProfile {
   passQuestion?: string;
   passHint?: string;
   passAnswer?: string;
+  credit?: { label: string; handle: string; url?: string };
 }
 
 export type ConfessionCategory = 'Tâm Sự' | 'Feedback' | 'Idea';
@@ -52,7 +55,7 @@ export const SITE_ASSETS = {
   gloomySatinBow: '/assets/optimized/gloomy_satin_bow.webp',
   circularLaceAvatarFrame: '/assets/optimized/avatar_wreath.webp',
   silverRoseFrame: '/assets/cutouts/silver_rose_frame.png',
-  whiteBaroqueFrame: '/assets/cutouts/white_baroque_frame.png',
+  whiteBaroqueFrame: '/assets/optimized/white_baroque_frame.webp',
 };
 
 export const MUSES: MuseProfile[] = [
@@ -148,7 +151,7 @@ export const MUSES: MuseProfile[] = [
       '2 plot ẩn',
     ],
     slogan: 'Chị ơi... chó con có làm chị sướng không ạ?',
-    image: '/assets/aistudio/image_30b4f40a.png',
+    image: '/assets/optimized/muse_02.webp',
     backstory: [
       'Kisaragi Ren biết rõ bản thân là một tên biến thái, và cậu đã chấp nhận sự thật ấy từ lâu.',
       'Mầm mống của nó nảy sinh vào năm cậu 10 tuổi, khi phải ngồi ngoài phòng khách nhìn chị gái cứ thoắt ẩn thoắt hiện ra vào phòng thay đồ. Mục đích để cậu làm "cố vấn thời trang", chọn một chiếc chân váy thật xinh cho buổi hẹn hò với bạn trai.',
@@ -231,6 +234,9 @@ export const MUSES: MuseProfile[] = [
       'ci găm bu',
     ],
     slogan: 'Chúa của tôi... Cuối cùng người cũng thuộc về chúng tôi mãi mãi rồi...',
+    image: '/assets/optimized/muse_03.webp',
+    imageFit: 'contain',
+    imageBackdropClass: 'bg-gradient-to-b from-[#0E4AB7] via-[#2878DA] to-[#4AAAE6]',
     backstory: [
       '*Bốp.*',
       'Âm thanh khô khốc xé toạc bầu không khí yên ắng trong phòng khách. Tai {{user}} lập tức ù đặc, cả một bên má nóng rát rồi tê dại đi trong chớp mắt. Đôi mắt em mở lớn, nhìn trân trân vào người đàn ông đứng sừng sững trước mặt như chẳng thể tin nổi chuyện vừa xảy ra.',
@@ -321,6 +327,11 @@ export const MUSES: MuseProfile[] = [
     passQuestion: 'Người cá (Nam) & Rễ cây trong tiếng anh là gì?',
     passHint: 'Gợi ý: viết hoa chữ cái đầu, có ký tự & ở giữa 2 đáp án',
     passAnswer: 'Merman & Roots',
+    credit: {
+      label: 'Cre · X',
+      handle: '@cislost24',
+      url: 'https://x.com/cislost24',
+    },
   },
 ];
 

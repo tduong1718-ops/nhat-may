@@ -233,7 +233,7 @@ export function MusicPlayer() {
         aria-hidden={!isExpanded}
         className={
           isExpanded
-            ? 'w-[calc(100vw-1.5rem)] max-w-[272px] sm:w-[278px] origin-bottom-right rounded-md border border-[#D4AEC0] bg-[#FFF8FB]/96 shadow-[0_14px_34px_rgba(110,60,82,0.2)] backdrop-blur-md overflow-hidden'
+            ? 'w-[calc(100vw-1.5rem)] max-w-[272px] sm:w-[278px] origin-bottom-right rounded-md border border-[#D4AEC0] bg-[#FFF8FB]/[0.98] shadow-[0_14px_34px_rgba(110,60,82,0.2)] md:backdrop-blur-xs overflow-hidden'
             : 'pointer-events-none fixed bottom-0 right-0 h-px w-px overflow-hidden opacity-0'
         }
       >
@@ -318,7 +318,7 @@ export function MusicPlayer() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        className="flex items-center gap-1 rounded-full border border-[#D4AEC0] bg-[#FFF8FB]/95 pl-1 pr-1 py-1 shadow-[0_8px_22px_rgba(110,60,82,0.16)] backdrop-blur-md"
+        className="flex items-center gap-1 rounded-full border border-[#D4AEC0] bg-[#FFF8FB]/[0.98] pl-1 pr-1 py-1 shadow-[0_8px_22px_rgba(110,60,82,0.16)] md:backdrop-blur-xs"
       >
         <button
           type="button"

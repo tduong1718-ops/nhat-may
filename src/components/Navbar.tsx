@@ -35,7 +35,7 @@ export function Navbar({ activePage, onNavigate }: NavbarProps) {
       {/* Soft rose-plum velvet top trim */}
       <div className="h-[3px] w-full bg-gradient-to-r from-[#C88EA6] via-[#7A4A60] to-[#C88EA6]" aria-hidden="true" />
 
-      <div className="relative bg-[#FFF9FB]/94 backdrop-blur-md border-b border-[#D8B4C3] shadow-[0_6px_22px_rgba(110,60,82,0.08)]">
+      <div className="relative bg-[#FFF9FB]/[0.97] md:backdrop-blur-xs border-b border-[#D8B4C3] shadow-[0_6px_22px_rgba(110,60,82,0.08)]">
         {/* Subtle horizontal lace whispers at far edges on wide screens */}
         <PinkFloralLaceEdge className="pointer-events-none hidden xl:block absolute top-0 bottom-0 left-1 w-3 opacity-32" />
         <PinkFloralLaceEdge className="pointer-events-none hidden xl:block absolute top-0 bottom-0 right-1 w-3 opacity-32 scale-x-[-1]" />

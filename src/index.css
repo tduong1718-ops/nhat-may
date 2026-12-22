@@ -126,15 +126,20 @@
   border-right: 1px dashed rgba(188, 154, 142, 0.48);
 }
 
-/* Subtle misty 35mm old-paper grain (GPU-light) */
+/* Subtle misty 35mm old-paper grain (desktop only to prevent mobile GPU heat) */
 .editorial-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 40;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  transform: translateZ(0);
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 1024px), (hover: none) {
+  .editorial-grain {
+    display: none;
+  }
 }
 
 @keyframes gentleTwinkle {
@@ -217,13 +222,19 @@
 }
 
 .animate-float-soft {
-  animation: floatSoft 6.5s ease-in-out infinite;
-  will-change: transform;
+  animation: floatSoft 7s ease-in-out infinite;
 }
 
 .animate-drift-slow {
-  animation: driftSlow 9.5s ease-in-out infinite;
-  will-change: transform;
+  animation: driftSlow 10s ease-in-out infinite;
+}
+
+@media (max-width: 767px), (hover: none) {
+  .bling-twinkle,
+  .animate-float-soft,
+  .animate-drift-slow {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

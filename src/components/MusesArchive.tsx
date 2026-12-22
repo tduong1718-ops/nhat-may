@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import type { SalonPage } from '../App';
-import { MUSES, MuseCollection, MuseProfile } from '../data/salonData';
+import { MUSES, MuseProfile } from '../data/salonData';
 import { incrementMuseView } from '../lib/salonStore';
 import {
   BlingSparkle,
@@ -45,13 +45,6 @@ interface MusesArchiveProps {
   unlockedMuseIds: Record<string, boolean>;
   onUnlockMuse: (museId: string) => void;
 }
-
-const COLLECTION_TABS: { id: MuseCollection; label: string }[] = [
-  { id: 'all', label: 'Tất Cả Hồ Sơ' },
-  { id: 'chinh-dien', label: 'Chính Điện' },
-  { id: 'hau-vien', label: 'Hậu Viện' },
-  { id: 'bi-an', label: 'Lưu Trữ Mật' },
-];
 
 type DossierTab = 'backstory' | 'firstMessage';
 
@@ -110,7 +103,6 @@ export function MusesArchive({
   unlockedMuseIds,
   onUnlockMuse,
 }: MusesArchiveProps) {
-  const [filter, setFilter] = useState<MuseCollection>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedMuse, setSelectedMuse] = useState<MuseProfile | null>(null);
   const [modalTab, setModalTab] = useState<DossierTab>('backstory');
@@ -133,12 +125,10 @@ export function MusesArchive({
   }, []);
 
   const visibleMuses = useMemo(() => {
-    const byCollection =
-      filter === 'all' ? MUSES : MUSES.filter((muse) => muse.collection === filter);
     const normalizedQuery = normalizeVietnamese(searchQuery);
-    if (!normalizedQuery) return byCollection;
+    if (!normalizedQuery) return MUSES;
 
-    return byCollection.filter((muse) => {
+    return MUSES.filter((muse) => {
       const searchableChunks = [
         muse.name,
         muse.slogan,
@@ -150,7 +140,7 @@ export function MusesArchive({
         normalizeVietnamese(chunk).includes(normalizedQuery)
       );
     });
-  }, [filter, searchQuery]);
+  }, [searchQuery]);
 
   const openDossier = (muse: MuseProfile, initialTab: DossierTab = 'backstory') => {
     onOptimisticViewIncrement(muse.id);
@@ -259,41 +249,13 @@ export function MusesArchive({
           </p>
         </div>
 
-        {/* Archive Counter or Filter Tabs (tabs shown when multiple profiles exist) */}
-        {MUSES.length > 1 ? (
-          <div
-            role="tablist"
-            aria-label="Lọc hồ sơ nhân vật"
-            className="flex flex-wrap items-center gap-1.5 border-b border-[#D8B4C3] pb-2"
-          >
-            {COLLECTION_TABS.map((tab) => {
-              const active = filter === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(tab.id)}
-                  className={`px-3.5 py-2 text-[11px] uppercase tracking-[0.2em] rounded-t-sm transition-colors duration-200 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B5B77] ${
-                    active
-                      ? 'bg-[#FFF9FB] text-[#452836] font-semibold border-b-2 border-[#8B4D68]'
-                      : 'text-[#7A4D61] hover:text-[#452836] hover:bg-[#FFF9FB]/70'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="inline-flex items-center gap-2.5 self-start md:self-auto border-b border-[#CFA6B7] pb-2 text-[11px] uppercase tracking-[0.22em] text-[#6E4558]">
-            <span className="tabular-nums font-semibold text-[#452836]">
-              {String(MUSES.length).padStart(2, '0')}
-            </span>
-            <span>Hồ Sơ Lưu Trữ</span>
-          </div>
-        )}
+        {/* Clean Archive Counter */}
+        <div className="inline-flex items-center gap-2.5 self-start md:self-auto border-b border-[#CFA6B7] pb-2 text-[11px] uppercase tracking-[0.22em] text-[#6E4558]">
+          <span className="tabular-nums font-semibold text-[#452836]">
+            {String(MUSES.length).padStart(2, '0')}
+          </span>
+          <span>Hồ Sơ Lưu Trữ</span>
+        </div>
       </div>
 
       {/* Character Search Bar */}
@@ -340,7 +302,6 @@ export function MusesArchive({
             type="button"
             onClick={() => {
               setSearchQuery('');
-              setFilter('all');
             }}
             className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#7A4A60] bg-[#7A4A60] px-5 py-2 text-xs uppercase tracking-[0.2em] text-[#FFFFFF] hover:bg-[#965C76] hover:border-[#965C76] transition-colors cursor-pointer"
           >
@@ -451,7 +412,11 @@ export function MusesArchive({
                         onError={() =>
                           setFailedImages((prev) => ({ ...prev, [muse.id]: true }))
                         }
-                        className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        className={`h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] ${
+                          muse.imageFit === 'contain'
+                            ? `object-contain ${muse.imageBackdropClass ?? 'bg-[#F5E8EE]'}`
+                            : 'object-cover object-top'
+                        }`}
                       />
                     ) : (
                       <div className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.02]">
@@ -565,7 +530,7 @@ export function MusesArchive({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={closeDossier}
-                className="fixed inset-0 z-50 flex items-center justify-center bg-[#542E3E]/55 backdrop-blur-sm p-2.5 sm:p-6 overflow-y-auto"
+                className="fixed inset-0 z-50 flex items-center justify-center bg-[#542E3E]/62 md:backdrop-blur-xs p-2.5 sm:p-6 overflow-y-auto"
               >
             <motion.div
               role="dialog"
@@ -583,7 +548,7 @@ export function MusesArchive({
                 type="button"
                 onClick={closeDossier}
                 aria-label="Đóng hồ sơ nhân vật"
-                className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#CFA6B7] bg-[#FFFFFF]/95 text-[#543142] hover:border-[#8B4D68] hover:text-[#8B4D68] transition-colors cursor-pointer shadow-sm backdrop-blur-xs"
+                className="absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#CFA6B7] bg-[#FFFFFF]/98 text-[#543142] hover:border-[#8B4D68] hover:text-[#8B4D68] transition-colors cursor-pointer shadow-sm"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -625,7 +590,11 @@ export function MusesArchive({
                             alt={`Chân dung lưu trữ ${selectedMuse.name}`}
                             referrerPolicy="no-referrer"
                             decoding="async"
-                            className="h-full w-full object-cover object-top"
+                            className={`h-full w-full ${
+                              selectedMuse.imageFit === 'contain'
+                                ? `object-contain ${selectedMuse.imageBackdropClass ?? 'bg-[#F5E8EE]'}`
+                                : 'object-cover object-top'
+                            }`}
                           />
                         ) : (
                           <VeiledCameoPlate label={selectedMuse.name} />
@@ -644,7 +613,11 @@ export function MusesArchive({
                             alt={`Chân dung lưu trữ ${selectedMuse.name}`}
                             referrerPolicy="no-referrer"
                             decoding="async"
-                            className="h-full w-full object-cover object-top"
+                            className={`h-full w-full ${
+                              selectedMuse.imageFit === 'contain'
+                                ? `object-contain ${selectedMuse.imageBackdropClass ?? 'bg-[#F5E8EE]'}`
+                                : 'object-cover object-top'
+                            }`}
                           />
                         ) : (
                           <VeiledCameoPlate label={selectedMuse.name} />
@@ -711,6 +684,27 @@ export function MusesArchive({
                           className="block -mt-1.5 sm:-mt-2 h-[7px] sm:h-[9px] w-full rounded-full bg-gradient-to-r from-[#F4CEDF]/90 via-[#F9E1EC]/85 to-transparent"
                         />
                       </div>
+                      {selectedMuse.credit && (
+                        <div className="mt-2">
+                          {selectedMuse.credit.url ? (
+                            <a
+                              href={selectedMuse.credit.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 rounded-full border border-[#DFC0CD] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium text-[#6B3F53] hover:border-[#8B4D68] hover:bg-[#FCEFF4] hover:text-[#452836] transition-colors"
+                            >
+                              <span className="text-[#9A6F82]">{selectedMuse.credit.label}:</span>
+                              <span className="font-semibold">{selectedMuse.credit.handle}</span>
+                              <ExternalLink className="w-2.5 h-2.5 text-[#9A6F82]" aria-hidden="true" />
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DFC0CD] bg-[#FFFFFF] px-2.5 py-0.5 text-[11px] font-medium text-[#6B3F53]">
+                              <span className="text-[#9A6F82]">{selectedMuse.credit.label}:</span>
+                              <span className="font-semibold">{selectedMuse.credit.handle}</span>
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {/* Tags row */}
@@ -936,7 +930,7 @@ export function MusesArchive({
                       setIsPassPromptOpen(false);
                       setPassError(null);
                     }}
-                    className="absolute inset-0 z-50 flex items-center justify-center bg-[#3F2030]/55 backdrop-blur-[2px] p-4 overflow-y-auto"
+                    className="absolute inset-0 z-50 flex items-center justify-center bg-[#3F2030]/60 md:backdrop-blur-[2px] p-4 overflow-y-auto"
                   >
                     <motion.form
                       key={`pass-form-${passShakeKey}`}
