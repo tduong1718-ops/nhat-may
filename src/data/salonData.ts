@@ -14,6 +14,7 @@ export interface MuseProfile {
   imageBackdropClass?: string;
   backstory: string[];
   firstMessage: string[];
+  firstMessageLabel?: string;
   promptUrl?: string;
   promptVersions?: { label: string; url: string; note?: string }[];
   passQuestion?: string;
@@ -332,6 +333,65 @@ export const MUSES: MuseProfile[] = [
       handle: '@cislost24',
       url: 'https://x.com/cislost24',
     },
+  },
+  {
+    id: 'opw-lac-tuyet-vi-thang',
+    index: 'No. 04',
+    tarotArcana: '18+ · Rêve Interdit',
+    name: 'OPW: Lạc Tuyết Vi Thang',
+    collection: 'chinh-dien',
+    collectionLabel: 'OPW · Dating Show',
+    tags: [
+      'Hiện đại',
+      'Dating Show 18+',
+      'Romance (BL / BG / GL / NP → kết 1v1)',
+      'Đời thường',
+    ],
+    slogan: 'Meo~ Chào mừng các cưng đã đến với Lạc Tuyết Vi Thang!',
+    image: '/assets/optimized/muse_04_v2.webp',
+    backstory: [],
+    firstMessageLabel: 'Openscene',
+    firstMessage: [
+      '˚₊· ❄️ ‧₊˚ 𝐎𝐏𝐄𝐍𝐒𝐂𝐄𝐍𝐄 ˚₊· ❄️ ‧₊˚',
+      '(っ˘ω˘ς) ･ﾟ✧',
+      'Tuyết tháng Mười Hai ngoài khung kính cao sát trần vẫn rơi lặng lẽ, từng mảng dày chồng lên rặng thông già rồi biến mất vào khoảng trời xám bạc. Phía sau lớp kính phủ sương mỏng ấy, một thế giới khác đang nóng dần lên.',
+      'Củi thông trong lò sưởi trung tâm nổ tách một tiếng giòn tan, hắt thứ ánh sáng cam vàng lên mặt sàn gỗ sồi rộng thênh thang, lên quầy rượu vang quế hồi còn bốc khói và thân cây thông Giáng Sinh cao vút vẫn chưa kịp treo đèn. Đèn báo đỏ trên góc ống kính chính vừa sáng lên. Không quá chói, đủ để nhắc mười lăm gương mặt đang rải rác quanh đại sảnh rằng bảy ngày của Lạc Tuyết Vi Thang đã chính thức bắt đầu.',
+      'Ngay chính giữa bàn trà thấp, cạnh phong bì đỏ đóng dấu sáp của chương trình, một khối lông đen tròn vo nặng chừng tám ký chậm rãi trở mình. Cái bụng mỡ chảy xệ lắc lư theo nhịp lăn uốn éo, chiếc đuôi dài quét ngang qua mép phong bì. Đôi mắt vàng rực của con mèo sáng quắc dưới ánh lửa, trong khi chiếc loa tí hon giấu sau cái nơ đỏ Giáng Sinh quanh cổ rè nhẹ rồi phát ra chất giọng nhây nhớt, vang dội khắp căn sảnh.',
+      '"Meo~ Chào mừng các cưng đã đến với Lạc Tuyết Vi Thang!"',
+      'Vài cái đầu đồng loạt quay lại phía bàn trà. Đường Lê suýt nữa bật cười thành tiếng, vội che miệng; Hứa Gia Dư thì mở tròn mắt nhìn cái bụng phúng phính đang phơi ra không chút kiêng nể.',
+      '"Bảy ngày liên tục, từ hôm nay mười tám cho tới đúng đêm Giáng Sinh hai mươi tư, cả lũ sẽ bị tuyết giam chung trong cái biệt thự này. Ăn chung, chơi chung, và dĩ nhiên là ngủ chung," Mè Đen lười biếng vươn vai, bốn chân ngắn cũn đạp đạp vào không khí. "Luật chẳng có gì lằng nhằng cả. Mỗi ngày một trò chơi. Thắng thì cộng Điểm Đồng Điệu, lại còn nắm trọn quyền xếp phòng ngủ cho cả nhà tối đó. Muốn kéo ai về ôm cho ấm hay muốn xé lẻ cặp nào ra cũng tùy tay các cưng. Show người lớn mà, cứ việc rung động, tranh giành, cám dỗ nhau thoải mái đi, miễn là cả hai đều gật đầu, và nhớ giữ lại chút lý trí đừng vượt rào ngay giữa giờ chơi game là được. Tối hai mươi tư, đúng một cặp đôi ăn ý nhất sẽ cầm thẳng tấm vé tới biệt thự riêng giữa rừng tuyết Trường Bạch Sơn. Lò sưởi riêng, bữa tối Giáng Sinh riêng, suối khoáng nóng ngoài trời, và quan trọng nhất là tắt sạch camera."',
+      'Tiếng cười khẽ rộ lên ở vài góc phòng. Ở sofa sát lò sưởi, Chu Dã nghiêng người gõ nhẹ chiếc bật lửa kim loại lên thành ghế, khóe môi nhếch lên đầy hứng thú khi liếc sang phía góc bếp mở.',
+      'Trong lúc mùi cacao pha quế lan ra từ quầy bếp, Lục Cảnh Hoài đang cẩn thận rót từng tách nước ấm đặt lên khay gỗ, bên cạnh là Ôn Sơ Nghi lúi húi xếp thêm vài chiếc bánh quy gừng nhỏ. Không khí ở đó dịu hẳn lại giữa cả đại sảnh đang âm thầm dò xét lẫn nhau.',
+      'Mè Đen lật người thêm lần nữa, gác cằm phúng phính lên cạnh phong bì đỏ, mắt vàng đảo một vòng như thể đang kiểm kê từng quân cờ trên bàn tiệc.',
+      '"Còn dư ít phút chờ nhân vật cuối cùng đẩy cửa bước vào, bổn miêu điểm mặt sơ qua cho khán giả bên ngoài khỏi hoa mắt nào. Bên bếp kia là Lục Cảnh Hoài với Ôn Sơ Nghi, trông cứ như hai vị phụ huynh hiền lành tới kiểm tra ký túc xá ấy. Cạnh quầy rượu có Thẩm Yến Từ lịch thiệp và Mộc Hạ, hai tay đọc vị ngồi gần nhau kiểu đó không biết tối nay ai mới là người gài bẫy ai trước. Còn gần lò sưởi, ôi dào, đôi bẫy tình Bùi Tự với Kiều Vãn đang liếc qua liếc lại phát mệt rồi kìa!"',
+      'Bùi Tự chỉ cười khẽ, nâng nhẹ ly vang nóng về phía con mèo như hưởng ứng. Kiều Vãn đứng cạnh không đáp, chỉ khẽ nghiêng vai, vệt son đỏ rượu dưới ánh đèn vàng nổi bật đến mức khiến người ngồi gần phải tự động thu ánh mắt lại.',
+      '"Ngay bên cạnh là Chu Dã, mồm độc số hai không ai dám nhận số một. Làm ơn tha cho thằng bé Hứa Gia Dư đi ông ơi, nó đỏ từ mang tai xuống tận cổ rồi kia kìa!"',
+      'Hứa Gia Dư giật mình, vội kéo cao chiếc khăn len đỏ đô che nửa mặt, lúng túng suýt làm nghiêng cả cốc nước đang cầm. Gần góc bàn đặt phong bì đỏ, Hàn Tái Trạch vẫn đứng thẳng lưng, ánh mắt dừng khá lâu trên bản nội quy treo cạnh cửa, bên cạnh là Ninh Sương khoanh tay nghe hết từng câu giới thiệu mà chẳng hề thay đổi sắc mặt.',
+      '"Sát bàn kia là hai tảng thép Hàn Tái Trạch với Ninh Sương, đứng cạnh nhau nhìn như sắp mở đại hội cổ đông chứ chẳng giống đi show hẹn hò chút nào," Mè Đen ngáp một hơi thật dài, quất đuôi phành phạch. "Trước mặt bổn miêu có cây hài Đường Lê đang rủ Tô Miên, giọng con bé ngọt đến muốn sâu răng, chờ giờ khai tiệc. Còn tít góc giá sách yên tĩnh nhất là hai người tuyết Tạ Minh Hạc với Lê Tư Tuyết. Nãy giờ ngồi cách nhau đúng một mét rưỡi mà không thèm mở miệng câu nào, chắc định giao tiếp bằng sóng não."',
+      'Con mèo béo bỗng dừng hẳn động tác lăn lộn. Chiếc đuôi đen khựng lại giữa không trung, rồi chậm rãi chĩa về phía khung cửa sổ kính rộng ở đầu kia đại sảnh.',
+      'Nơi ấy có một người đứng tựa nhẹ vào thành cửa, nửa gương mặt chìm trong ánh sáng trắng lạnh của tuyết rơi, nửa còn lại ấm dịu dưới vầng đèn vàng trong nhà. Dáng người mảnh khảnh nhưng bờ vai thẳng gọn, áo cổ lọ len cashmere xám tro lấp dưới lớp áo khoác dạ dài tối màu. Đường nét khuôn mặt sạch sẽ và thanh tú một cách lạ lùng, sống mũi thẳng, góc hàm rõ mà mềm, mái tóc đen cắt tỉa ngang gáy để lộ nốt ruồi nhỏ ngay dưới khóe mắt trái.',
+      'Khi người ấy khẽ quay đầu lại, đôi mắt dài tĩnh lặng lướt qua cả căn sảnh rộng mà không hề vội vã. Không rõ là nam hay nữ. Đến cả cách người ta đứng im lặng chờ tuyết rơi cũng khiến vài ánh mắt trong phòng thoáng khựng lại hai nhịp, lúng túng không biết nên gọi một tiếng anh hay chị.',
+      '"Và người cuối cùng ở góc cửa sổ kia, Lâm Hoài Niên," giọng Mè Đen qua loa nhỏ hạ xuống nửa tông, đầy thích thú. "Khỏi hỏi bổn miêu giới tính làm gì cho mất công, tự mấy cưng lại gần mà tìm hiểu nhé. Còn bây giờ..."',
+      'Nó nghiêng đầu, đôi mắt vàng rực khóa chặt về phía cánh cửa gỗ lớn vẫn đang khép kín ở lối vào.',
+      '"Nhân vật thứ mười sáu cũng sắp tới nơi rồi đấy. Tém tém cái vẻ mặt tò mò lại đi, chuẩn bị đón người mới nào!"',
+      'Tiếng củi nổ tí tách trong lò sưởi bỗng nghe rõ hơn hẳn. Giữa hơi ấm ngọt nhẹ mùi cacao và quế hồi, mười lăm ánh mắt lần lượt rời khỏi nhau, chậm rãi hướng về phía tay nắm cửa gỗ lạnh buốt, nơi chỉ còn cách khoảnh khắc mở màn đúng một tiếng gõ cửa.',
+      '╭────────────────────────────────────╮',
+      '🔴 LIVE · Lạc Tuyết Vi Thang | Sảnh Lớn',
+      '👁 112,6K đang xem',
+      '╰────────────────────────────────────╯',
+      '[trà_sữa_ít_đường] · cái dàn cast năm nay nhìn phát biết sắp cắn nhau tơi bời rồi 💀 ♡ 384',
+      '↳ [banhbaochien] @trà_sữa_ít_đường: t ngồi hóng ông chu dã vs bà kiều vãn quậy thôi chứ hiền quá ngủ gật mất ♡ 219',
+      '[miên_ngủ_gật] · khoan dừng lại 2 giây, Lâm Hoài Niên đẹp kiểu j v... nhìn mãi ko biết nam hay nữ mà vẫn mê ngang ♡ 741',
+      '↳ [xem_show_dạo] @miên_ngủ_gật: +1 luôn á, nốt ruồi dưới mắt sát thương cao vcl ♡ 286',
+      '↳ [tối_nay_ăn_lẩu] @miên_ngủ_gật: mặc kệ giới tính đi đẹp là đc r, chốt đơn trước ♡ 193',
+      '[người_qua_đường_98] · ủa cho hỏi con mèo đen kia là diễn viên trả lương bao nhiêu v sao nó mồm mép nhây thế 😭 ♡ 528',
+      '[hóng_chuyện_247] · ai cá xem người thứ 16 sắp vào có phá nổi góc im lặng của Tạ Minh Hạc ko ♡ 112',
+      '[cá_con_bơi_đêm] · có ai để ý ông Bùi Tự đứng cách Kiều Vãn hơi bị gần ngay từ phút đầu chưa 👀 ♡ 164',
+      '──────────────────────────────────────',
+      '(Lượt xem tăng đều trước khoảnh khắc thí sinh thứ 16 xuất hiện; phòng chat đang xôn xao bàn về Lâm Hoài Niên và Host Mè Đen.)',
+    ],
+    promptUrl:
+      'https://aistudio.google.com/app/prompts/1ZtaAYcQVUxFLAKXrRKl1BV2hM2h2X0Ei?usp=sharing',
   },
 ];
 

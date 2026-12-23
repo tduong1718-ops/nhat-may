@@ -147,7 +147,8 @@ export function MusesArchive({
     void incrementMuseView(muse.id).catch(() => {
       // Error logged via handleFirestoreError
     });
-    setModalTab(initialTab);
+    const resolvedTab = muse.backstory.length === 0 ? 'firstMessage' : initialTab;
+    setModalTab(resolvedTab);
     setSelectedMuse(muse);
     setIsPassPromptOpen(false);
     setPassInput('');
@@ -722,33 +723,35 @@ export function MusesArchive({
                       ))}
                     </div>
 
-                    {/* Backstory / First Mess Tabs with sliding underline */}
+                    {/* Backstory / First Mess (or Openscene) Tabs with sliding underline */}
                     <div
                       role="tablist"
                       aria-label="Nội dung hồ sơ nhân vật"
                       className="mt-4 flex items-center gap-2"
                     >
-                      <button
-                        type="button"
-                        role="tab"
-                        aria-selected={modalTab === 'backstory'}
-                        onClick={() => setModalTab('backstory')}
-                        className={`relative inline-flex min-h-[42px] sm:min-h-0 flex-1 sm:flex-none items-center justify-center gap-1.5 px-3 sm:px-4 py-2 text-[11.5px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.18em] transition-colors cursor-pointer ${
-                          modalTab === 'backstory'
-                            ? 'text-[#452836] font-semibold bg-[#F8E4EC]/80'
-                            : 'text-[#7A4D61] hover:text-[#452836]'
-                        }`}
-                      >
-                        <BookOpen className="w-3.5 h-3.5" />
-                        <span>Backstory</span>
-                        {modalTab === 'backstory' && (
-                          <motion.span
-                            layoutId="museDossierTabIndicator"
-                            transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                            className="absolute inset-x-0 bottom-0 h-[2px] bg-[#8B4D68]"
-                          />
-                        )}
-                      </button>
+                      {selectedMuse.backstory.length > 0 && (
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={modalTab === 'backstory'}
+                          onClick={() => setModalTab('backstory')}
+                          className={`relative inline-flex min-h-[42px] sm:min-h-0 flex-1 sm:flex-none items-center justify-center gap-1.5 px-3 sm:px-4 py-2 text-[11.5px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.18em] transition-colors cursor-pointer ${
+                            modalTab === 'backstory'
+                              ? 'text-[#452836] font-semibold bg-[#F8E4EC]/80'
+                              : 'text-[#7A4D61] hover:text-[#452836]'
+                          }`}
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          <span>Backstory</span>
+                          {modalTab === 'backstory' && (
+                            <motion.span
+                              layoutId="museDossierTabIndicator"
+                              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                              className="absolute inset-x-0 bottom-0 h-[2px] bg-[#8B4D68]"
+                            />
+                          )}
+                        </button>
+                      )}
 
                       <button
                         type="button"
@@ -762,7 +765,7 @@ export function MusesArchive({
                         }`}
                       >
                         <MessageSquareQuote className="w-3.5 h-3.5" />
-                        <span>First Mess</span>
+                        <span>{selectedMuse.firstMessageLabel ?? 'First Mess'}</span>
                         {modalTab === 'firstMessage' && (
                           <motion.span
                             layoutId="museDossierTabIndicator"
@@ -828,18 +831,64 @@ export function MusesArchive({
                         >
                           <div className="flex flex-col items-center gap-2 pb-1">
                             <p className="text-center font-serif text-base sm:text-lg font-medium tracking-wide text-[#7A455C]">
-                              ⋆.𐙚 ̊. 𝐅𝐈𝐑𝐒𝐓 𝐌𝐄𝐒𝐒 ₊˚⊹ᰔ
+                              {selectedMuse.firstMessageLabel === 'Openscene'
+                                ? '˚₊· ❄️ ‧₊˚ 𝐎𝐏𝐄𝐍𝐒𝐂𝐄𝐍𝐄 ˚₊· ❄️ ‧₊˚'
+                                : '⋆.𐙚 ̊. 𝐅𝐈𝐑𝐒𝐓 𝐌𝐄𝐒𝐒 ₊˚⊹ᰔ'}
                             </p>
                             <PearlStrand className="w-40" />
                           </div>
-                          {selectedMuse.firstMessage.map((paragraph, index) => (
-                            <p
-                              key={index}
-                              className="text-[14.5px] sm:text-[15px] leading-[1.82] sm:leading-[1.86] text-[#3F2732]"
-                            >
-                              {renderInlineText(paragraph)}
-                            </p>
-                          ))}
+                          {selectedMuse.firstMessage.map((paragraph, index) => {
+                            const trimmed = paragraph.trim();
+                            if (/^[╭╰╮╯─]+$/.test(trimmed)) {
+                              return (
+                                <hr
+                                  key={index}
+                                  className="my-2 border-t border-dashed border-[#D8B4C3]"
+                                />
+                              );
+                            }
+                            if (trimmed.startsWith('🔴 LIVE')) {
+                              return (
+                                <div
+                                  key={index}
+                                  className="rounded-xs border border-[#E6C9D5] bg-[#FCF0F5] px-3.5 py-2 text-[13px] sm:text-[13.5px] font-semibold text-[#5A243E]"
+                                >
+                                  {trimmed}
+                                </div>
+                              );
+                            }
+                            if (trimmed.startsWith('↳')) {
+                              return (
+                                <p
+                                  key={index}
+                                  className="pl-4 border-l-2 border-[#E6C9D5] text-[13px] sm:text-[13.5px] leading-[1.68] text-[#543142]"
+                                >
+                                  {renderInlineText(trimmed)}
+                                </p>
+                              );
+                            }
+                            if (/^\[[^\]]+\]\s*·/.test(trimmed)) {
+                              return (
+                                <p
+                                  key={index}
+                                  className="rounded-xs bg-[#FFFFFF]/80 border border-[#F0DCE5] px-3 py-1.5 text-[13.5px] sm:text-[14px] leading-[1.65] text-[#3F2732]"
+                                >
+                                  {renderInlineText(trimmed)}
+                                </p>
+                              );
+                            }
+                            if (trimmed.includes('𝐎𝐏𝐄𝐍𝐒𝐂𝐄𝐍𝐄')) {
+                              return null;
+                            }
+                            return (
+                              <p
+                                key={index}
+                                className="text-[14.5px] sm:text-[15px] leading-[1.82] sm:leading-[1.86] text-[#3F2732]"
+                              >
+                                {renderInlineText(paragraph)}
+                              </p>
+                            );
+                          })}
                           <div className="pt-3 text-center">
                             <div className="inline-flex items-center gap-2 text-sm text-[#8B526B]">
                               <PressedFlowerSprig variant="lavender" withTape={false} className="w-6 h-9 opacity-80" />
