@@ -235,9 +235,9 @@ export const MUSES: MuseProfile[] = [
       'ci găm bu',
     ],
     slogan: 'Chúa của tôi... Cuối cùng người cũng thuộc về chúng tôi mãi mãi rồi...',
-    image: '/assets/optimized/muse_03.webp',
+    image: '/assets/optimized/muse_03_v2.webp',
     imageFit: 'contain',
-    imageBackdropClass: 'bg-gradient-to-b from-[#0E4AB7] via-[#2878DA] to-[#4AAAE6]',
+    imageBackdropClass: 'bg-[#FFFFFF]',
     backstory: [
       '*Bốp.*',
       'Âm thanh khô khốc xé toạc bầu không khí yên ắng trong phòng khách. Tai {{user}} lập tức ù đặc, cả một bên má nóng rát rồi tê dại đi trong chớp mắt. Đôi mắt em mở lớn, nhìn trân trân vào người đàn ông đứng sừng sững trước mặt như chẳng thể tin nổi chuyện vừa xảy ra.',
