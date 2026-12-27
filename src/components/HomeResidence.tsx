@@ -73,7 +73,7 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(94,54,73,0.18) 0%, rgba(128,74,98,0.22) 45%, rgba(78,42,58,0.82) 100%)',
+                  'linear-gradient(180deg, rgba(72,38,54,0.68) 0%, rgba(108,60,82,0.28) 44%, rgba(78,42,58,0.62) 100%)',
               }}
             />
 
@@ -90,13 +90,13 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 flex flex-col items-center justify-end pb-[3.9rem] sm:pb-[5.4rem] lg:pb-[5.75rem] px-4 sm:px-5 text-center"
+            className="absolute inset-0 flex flex-col items-center justify-center pb-[3rem] sm:pb-[4.25rem] lg:pb-[4.6rem] px-4 sm:px-5 text-center"
           >
-            <h1 className="font-serif text-[1.6rem] sm:text-4xl lg:text-[3.1rem] font-light tracking-[0.12em] sm:tracking-[0.15em] text-[#FFFFFF] leading-[1.06] drop-shadow-[0_4px_18px_rgba(20,12,20,0.75)]">
+            <h1 className="font-serif text-[1.55rem] sm:text-[2.1rem] lg:text-[2.55rem] font-light tracking-[0.12em] sm:tracking-[0.15em] text-[#FFFFFF] leading-[1.06] drop-shadow-[0_4px_18px_rgba(20,12,20,0.8)]">
               RÊVE INTERDIT
             </h1>
-            <p className="mt-1 font-serif italic text-[11.5px] sm:text-base tracking-[0.05em] sm:tracking-[0.06em] text-[#F2E7EC] drop-shadow-[0_2px_10px_rgba(20,12,20,0.75)]">
-              formerly Vấn Mộng Xuân Tình
+            <p className="mt-1 font-serif italic text-[11.5px] sm:text-[15px] tracking-[0.05em] sm:tracking-[0.06em] text-[#F7EDF2] drop-shadow-[0_2px_10px_rgba(20,12,20,0.8)]">
+              formerly Nhật Chiếu Mây Trôi
             </p>
           </motion.div>
 
@@ -111,7 +111,7 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
         initial={{ opacity: 0, scale: 0.94, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-20 mx-auto max-w-3xl lg:max-w-[780px] flex flex-col items-center -mt-12 sm:-mt-19 lg:-mt-20 px-4 text-center"
+        className="relative z-20 mx-auto max-w-3xl lg:max-w-[780px] flex flex-col items-center -mt-[74px] sm:-mt-[115px] lg:-mt-[125px] px-4 text-center"
       >
         <CircularLaceAvatar
           src={SITE_ASSETS.avatar}
@@ -331,12 +331,12 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
 
                 <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
                   <a
-                    href="https://www.facebook.com/van.mong.xuan.tinh/"
+                    href="https://www.facebook.com/profile.php?id=61597832558227"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#7A4A60] bg-[#7A4A60] px-5 py-2.5 text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#FFFFFF] hover:bg-[#965C76] hover:border-[#965C76] active:scale-[0.98] transition-all shadow-sm"
                   >
-                    <span>Facebook · Vấn Mộng Xuân Tình</span>
+                    <span>Facebook · Nhật Chiếu Mây Trôi</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                   <WaxSeal monogram="R" size="sm" />

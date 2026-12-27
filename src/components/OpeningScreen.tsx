@@ -955,7 +955,7 @@ export function OpeningScreen({ onEnter }: OpeningScreenProps) {
                 transition={{ duration: 0.72, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
                 className="font-serif text-[1.8rem] sm:text-[2.15rem] font-light tracking-[0.08em] sm:tracking-[0.1em] text-[#452836] leading-tight"
               >
-                VẤN MỘNG XUÂN TÌNH
+                NHẬT CHIẾU MÂY TRÔI
               </motion.h1>
 
               {/* VINTAGE POCKET MATCHBOX WITH 18+ RESPONSIBILITY CHECKBOX */}

@@ -44,7 +44,7 @@ export function Footer({ activePage, onNavigate, onReplayOpening, siteVisits }: 
           RÊVE INTERDIT
         </p>
         <p className="mt-1.5 font-serif italic text-sm sm:text-base text-[#F5D6E3] max-w-md">
-          formerly Vấn Mộng Xuân Tình
+          formerly Nhật Chiếu Mây Trôi
         </p>
 
         <div className="my-6 flex items-center justify-center gap-3 w-44" aria-hidden="true">
@@ -95,7 +95,7 @@ export function Footer({ activePage, onNavigate, onReplayOpening, siteVisits }: 
 
         <div className="mt-7 flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-[11.5px] sm:text-xs text-[#F0CEDA]">
           <PatisserieCakeMark className="w-7 h-7 text-[#F9EBF1]/85 shrink-0" />
-          <span>Vấn Mộng Xuân Tình · Khoảng trời nhỏ của Nhật và Mây</span>
+          <span>Nhật Chiếu Mây Trôi · Khoảng trời nhỏ của Nhật và Mây</span>
         </div>
         {typeof siteVisits === 'number' && siteVisits > 0 && (
           <p className="mt-2 text-[11px] tracking-[0.16em] text-[#E6BFD0] tabular-nums">
