@@ -567,6 +567,41 @@ export const MUSES: MuseProfile[] = [
     passQuestion: 'FMF là viết tắt của từ gì?',
     passAnswer: 'Female Male Female',
   },
+  {
+    id: 'opw-cau-lac-bo-bong-ro',
+    index: 'No. 08',
+    tarotArcana: '18+ · Rêve Interdit',
+    name: 'OPW: Câu lạc bộ bóng rổ',
+    collection: 'chinh-dien',
+    collectionLabel: 'Open World · Thể thao',
+    tags: [
+      'Học đường thể thao',
+      'Open World',
+      '18+',
+      'BG / BL / GL / NP',
+      'Buffet 15 món ăn vô tư',
+      'Có secret (¬‿¬)',
+    ],
+    slogan: 'Làm quản lý câu lạc bộ bóng rổ có tiếng ở Thành phố, có dễ ăn không nhỉ?',
+    image: '/assets/optimized/muse_08.webp',
+    backstory: [],
+    firstMessageLabel: 'Openscene',
+    firstMessage: [
+      'Nắng hoàng hôn cuối tháng Chín đổ xiên qua dãy cửa kính cao tít của nhà thi đấu, nhuộm mặt sàn gỗ phong bóng loáng thành một dải màu mật ong ấm rực. Tiếng đế giày cao su rít *két* lên sàn tập, tiếng bóng đập nảy đều đặn xen lẫn tiếng hò hét, trêu chọc vang dội khắp bốn bức tường.',
+      'Ngay bên mép đường biên, mùi dầu xoa bóp, hơi nước chanh lạnh từ thùng đá và mùi mồ hôi nóng hổi sau buổi tập cường độ cao quyện vào nhau, đặc quánh cái không khí tuổi trẻ vừa bốc lửa vừa nguy hiểm đến lạ.',
+      '{{user}} ôm chiếc bảng kẹp hồ sơ mới toanh trong tay, còn chưa kịp thuộc hết tên mười lăm thành viên chính thức và dự bị của câu lạc bộ bóng rổ nổi tiếng nhất thành phố, đã nghe một tiếng còi chói tai vang lên cắt ngang buổi tập.',
+      'Cả sân lập tức dừng lại. Mười lăm cặp mắt — nóng rực có, tò mò có, lạnh nhạt đánh giá có, và cả vài ánh nhìn chậm rãi lướt từ gấu áo lên tới cần cổ em đầy ngụ ý — đồng loạt hướng về phía băng ghế quản lý.',
+      '**“Giới thiệu luôn cho gọn. Từ hôm nay em ấy là quản lý mới của câu lạc bộ.”** Huấn luyện viên vỗ nhẹ lên vai em, quẳng luôn chiếc chìa khóa phòng thiết bị và danh sách kiểm kê vào tay rồi cười đầy ẩn ý. **“Đứa nào dám bắt nạt hay chọc ghẹo người mới thì tự chạy thêm hai mươi vòng sân. Nhớ đấy, cả lũ!”**',
+      'Tiếng cười ồ lên rải rác khắp mặt sân. Chẳng ai coi câu cảnh cáo ấy ra gì cho lắm.',
+      'Một bóng người cao lớn gần nhất bước lại gần mép vạch biên, vừa kéo vạt áo đấu lên lau ngang quai hàm còn ướt đẫm mồ hôi, vừa chìa bàn tay còn nóng rực hơi bóng về phía thùng nước đá ngay sát cạnh chân em. Ngay phía sau, vài thành viên khác cũng thong thả tản lại gần — kẻ khoác vai nhau nhìn chằm chằm đầy thích thú, kẻ lặng lẽ tựa lưng vào cột rổ xoay trái bóng trên đầu ngón tay, khóe môi nhếch lên một đường cong khó đoán.',
+      '*“Quản lý mới à?”*',
+      'Giọng nói trầm khàn vang lên ngay gần bên tai, mang theo hơi nóng còn chưa kịp tan hết sau một pha úp rổ.',
+      '*“Không biết sức chịu đựng của em… có theo kịp lịch tập của tụi này không đây?”*',
+      'Chìa khóa phòng đồ còn hơi lạnh nằm gọn trong lòng bàn tay. Mười lăm gương mặt, mười lăm tính cách, cùng cả những bí mật chưa ai buồn nhắc tới đằng sau cánh cửa phòng thay đồ khép hờ kia — giờ đây đều nằm trong tầm mắt của em rồi.',
+    ],
+    promptUrl:
+      'https://aistudio.google.com/app/prompts/1vRvbxopxy8LGmIwjYbY3POTkuJzFQmVp?usp=sharing',
+  },
 ];
 
 export const INITIAL_CONFESSIONS: ConfessionLetter[] = [];

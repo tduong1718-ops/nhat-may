@@ -831,12 +831,19 @@ export function MusesArchive({
                         >
                           <div className="flex flex-col items-center gap-2 pb-1">
                             <p className="text-center font-serif text-base sm:text-lg font-medium tracking-wide text-[#7A455C]">
-                              {selectedMuse.firstMessageLabel === 'Openscene'
+                              {selectedMuse.id === 'opw-lac-tuyet-vi-thang'
                                 ? '˚₊· ❄️ ‧₊˚ 𝐎𝐏𝐄𝐍𝐒𝐂𝐄𝐍𝐄 ˚₊· ❄️ ‧₊˚'
+                                : selectedMuse.firstMessageLabel === 'Openscene'
+                                ? '⋆.𐙚 ̊. 𝐎𝐏𝐄𝐍𝐒𝐂𝐄𝐍𝐄 ₊˚⊹ᰔ'
                                 : '⋆.𐙚 ̊. 𝐅𝐈𝐑𝐒𝐓 𝐌𝐄𝐒𝐒 ₊˚⊹ᰔ'}
                             </p>
                             <PearlStrand className="w-40" />
                           </div>
+                          {selectedMuse.firstMessage.length === 0 && (
+                            <p className="py-6 text-center font-serif italic text-[15px] text-[#7A4D61]">
+                              Nội dung đang được cập nhật...
+                            </p>
+                          )}
                           {selectedMuse.firstMessage.map((paragraph, index) => {
                             const trimmed = paragraph.trim();
                             if (/^[╭╰╮╯─]+$/.test(trimmed)) {
