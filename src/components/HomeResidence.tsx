@@ -329,16 +329,51 @@ export function HomeResidence({ onNavigate, viewCounts, onOpenMuse }: HomeReside
                   </p>
                 </div>
 
-                <div className="pt-1 flex flex-wrap items-center justify-center gap-3">
-                  <a
-                    href="https://www.facebook.com/profile.php?id=61597832558227"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#7A4A60] bg-[#7A4A60] px-5 py-2.5 text-[10.5px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#FFFFFF] hover:bg-[#965C76] hover:border-[#965C76] active:scale-[0.98] transition-all shadow-sm"
-                  >
-                    <span>Facebook · Nhật Chiếu Mây Trôi</span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
-                  </a>
+                <div className="pt-2 flex flex-col items-center gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-lg mx-auto">
+                    <a
+                      href="https://www.facebook.com/profile.php?id=61597832558227"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative flex items-center justify-between gap-3 rounded-sm border border-[#6E4054] bg-gradient-to-b from-[#7C4C62] to-[#61384A] px-4 py-3 text-left text-[#FFF8FB] shadow-[0_8px_18px_rgba(97,56,74,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(97,56,74,0.24)] active:translate-y-0"
+                    >
+                      <span
+                        className="pointer-events-none absolute inset-[3px] border border-[#FCEAF1]/28 rounded-[1px]"
+                        aria-hidden="true"
+                      />
+                      <div className="relative z-10 min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F5D6E3]">
+                          Facebook
+                        </p>
+                        <p className="mt-0.5 font-serif italic text-[14px] leading-snug text-[#FFFFFF] truncate">
+                          Nhật Chiếu Mây Trôi
+                        </p>
+                      </div>
+                      <ExternalLink className="relative z-10 w-3.5 h-3.5 shrink-0 text-[#F5D6E3] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+
+                    <a
+                      href="https://discord.gg/PQXWDP2GE7"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group relative flex items-center justify-between gap-3 rounded-sm border border-[#CFA6B7] bg-gradient-to-b from-[#FFFFFF] to-[#FCF0F5] px-4 py-3 text-left text-[#4E2C3B] shadow-[0_8px_18px_rgba(110,60,82,0.09)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9B5B77] hover:shadow-[0_12px_24px_rgba(110,60,82,0.14)] active:translate-y-0"
+                    >
+                      <span
+                        className="pointer-events-none absolute inset-[3px] border border-[#E8CCD8]/80 rounded-[1px]"
+                        aria-hidden="true"
+                      />
+                      <div className="relative z-10 min-w-0">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8B526B]">
+                          Discord
+                        </p>
+                        <p className="mt-0.5 font-serif italic text-[13.5px] leading-snug text-[#4E2C3B]">
+                          ở nơi mộng đẹp, có nắng, có mây.
+                        </p>
+                      </div>
+                      <ExternalLink className="relative z-10 w-3.5 h-3.5 shrink-0 text-[#9B5B77] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  </div>
+
                   <WaxSeal monogram="R" size="sm" />
                 </div>
               </div>

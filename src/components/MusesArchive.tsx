@@ -795,14 +795,65 @@ export function MusesArchive({
                             </p>
                             <PearlStrand className="w-40" />
                           </div>
-                          {selectedMuse.backstory.map((paragraph, index) => (
-                            <p
-                              key={index}
-                              className="text-[14.5px] sm:text-[15px] leading-[1.82] sm:leading-[1.86] text-[#3F2732]"
-                            >
-                              {renderInlineText(paragraph)}
-                            </p>
-                          ))}
+                          {selectedMuse.backstory.map((paragraph, index) => {
+                            const trimmed = paragraph.trim();
+                            if (/^[╭╰]─+.*─+[╯╮]?$/.test(trimmed)) {
+                              return (
+                                <hr
+                                  key={index}
+                                  className="my-2 border-t border-dashed border-[#D8B4C3]"
+                                />
+                              );
+                            }
+                            if (trimmed.startsWith('╭✦') || trimmed.startsWith('┏━')) {
+                              return (
+                                <div
+                                  key={index}
+                                  className="mt-3 rounded-xs border border-[#E6C9D5] bg-[#FCF0F5] px-3.5 py-2 text-center text-[12.5px] sm:text-[13px] font-semibold tracking-wide text-[#5A243E]"
+                                >
+                                  {trimmed.replace(/^[╭┏✦━\s]+|[╮┓✦━\s]+$/g, '')}
+                                </div>
+                              );
+                            }
+                            if (trimmed.startsWith('┗━')) {
+                              return (
+                                <p
+                                  key={index}
+                                  className="mb-3 text-center text-[12px] italic text-[#8B526B]"
+                                >
+                                  {trimmed.replace(/^[┗━\s]+|[┛━\s]+$/g, '')}
+                                </p>
+                              );
+                            }
+                            if (trimmed.startsWith('♡') || trimmed.startsWith('┃')) {
+                              return (
+                                <p
+                                  key={index}
+                                  className="rounded-xs bg-[#FFFFFF]/85 border-l-2 border-[#D8A3B9] px-3 py-1 text-[13.5px] sm:text-[14px] leading-[1.65] text-[#4A2B39]"
+                                >
+                                  {renderInlineText(trimmed.replace(/^┃\s*/, ''))}
+                                </p>
+                              );
+                            }
+                            if (trimmed.startsWith('╰┈➤')) {
+                              return (
+                                <p
+                                  key={index}
+                                  className="rounded-xs border border-[#E6C9D5] bg-[#FDF5F8] px-3.5 py-2.5 text-[13.5px] sm:text-[14px] leading-[1.7] text-[#4E2C3B]"
+                                >
+                                  {renderInlineText(trimmed)}
+                                </p>
+                              );
+                            }
+                            return (
+                              <p
+                                key={index}
+                                className="text-[14.5px] sm:text-[15px] leading-[1.82] sm:leading-[1.86] text-[#3F2732]"
+                              >
+                                {renderInlineText(paragraph)}
+                              </p>
+                            );
+                          })}
                           <div className="pt-3 text-center space-y-4">
                             <div className="inline-flex items-center gap-2 text-sm text-[#8B526B]">
                               <PressedFlowerSprig variant="rose" withTape={false} className="w-6 h-9 opacity-80" />
@@ -879,6 +930,46 @@ export function MusesArchive({
                                 <p
                                   key={index}
                                   className="rounded-xs bg-[#FFFFFF]/80 border border-[#F0DCE5] px-3 py-1.5 text-[13.5px] sm:text-[14px] leading-[1.65] text-[#3F2732]"
+                                >
+                                  {renderInlineText(trimmed)}
+                                </p>
+                              );
+                            }
+                            if (trimmed.startsWith('┏━') || trimmed.startsWith('╭✦')) {
+                              return (
+                                <div
+                                  key={index}
+                                  className="mt-3 rounded-xs border border-[#E6C9D5] bg-[#FCF0F5] px-3.5 py-2 text-center text-[12.5px] sm:text-[13px] font-semibold tracking-wide text-[#5A243E]"
+                                >
+                                  {trimmed.replace(/^[╭┏✦━\s]+|[╮┓✦━\s]+$/g, '')}
+                                </div>
+                              );
+                            }
+                            if (trimmed.startsWith('┗━')) {
+                              return (
+                                <p
+                                  key={index}
+                                  className="mb-3 text-center text-[12px] italic text-[#8B526B]"
+                                >
+                                  {trimmed.replace(/^[┗━\s]+|[┛━\s]+$/g, '')}
+                                </p>
+                              );
+                            }
+                            if (trimmed.startsWith('┃') || trimmed.startsWith('♡')) {
+                              return (
+                                <p
+                                  key={index}
+                                  className="rounded-xs bg-[#FFFFFF]/85 border-l-2 border-[#D8A3B9] px-3 py-1 text-[13.5px] sm:text-[14px] leading-[1.65] text-[#4A2B39]"
+                                >
+                                  {renderInlineText(trimmed.replace(/^┃\s*/, ''))}
+                                </p>
+                              );
+                            }
+                            if (trimmed.startsWith('╰┈➤')) {
+                              return (
+                                <p
+                                  key={index}
+                                  className="rounded-xs border border-[#E6C9D5] bg-[#FDF5F8] px-3.5 py-2.5 text-[13.5px] sm:text-[14px] leading-[1.7] text-[#4E2C3B]"
                                 >
                                   {renderInlineText(trimmed)}
                                 </p>
